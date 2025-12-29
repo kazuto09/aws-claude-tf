@@ -1,0 +1,57 @@
+# Terraform Variables Example
+# このファイルをコピーして terraform.tfvars として使用してください
+# cp terraform.tfvars.example terraform.tfvars
+
+# Project Configuration
+project_name = "example"
+environment  = "dev"
+
+# Region Configuration
+primary_region   = "ap-northeast-1"
+secondary_region = "us-west-2"
+
+# Network Configuration
+primary_vpc_cidr   = "10.0.0.0/16"
+secondary_vpc_cidr = "10.1.0.0/16"
+
+primary_availability_zones   = ["ap-northeast-1a", "ap-northeast-1c"]
+secondary_availability_zones = ["us-west-2a", "us-west-2b"]
+
+# DNS Configuration (必須: 実際の値に置き換えてください)
+route53_zone_id = "Z1234567890ABC"  # 既存のHosted Zone ID
+domain_name     = "example.com"      # 実際のドメイン名
+subdomain       = "app"              # サブドメイン
+
+# Route53 Routing Configuration
+routing_policy   = "weighted"  # または "failover"
+primary_weight   = 50          # weighted routingの場合のみ有効
+secondary_weight = 50          # weighted routingの場合のみ有効
+
+# ALB Configuration
+enable_deletion_protection = false  # 本番環境ではtrueを推奨
+health_check_path          = "/"
+
+# RDS Configuration
+db_engine_version          = "8.0"
+db_instance_class          = "db.t3.micro"
+db_allocated_storage       = 20
+db_name                    = "wordpress"
+db_username                = "admin"
+db_password                = "CHANGE_ME_STRONG_PASSWORD"  # 必須: 強力なパスワードを設定
+db_multi_az                = false  # 本番環境ではtrueを推奨
+db_backup_retention_period = 7
+db_deletion_protection     = false  # 本番環境ではtrueを推奨
+db_skip_final_snapshot     = true   # 本番環境ではfalseを推奨
+
+# EC2/ASG Configuration
+ec2_instance_type         = "t3.micro"
+ec2_min_size              = 1
+ec2_max_size              = 3
+ec2_desired_capacity      = 2
+enable_autoscaling_policy = true
+
+# Common Tags
+common_tags = {
+  CostCenter = "Engineering"
+  Owner      = "DevOps Team"
+}
